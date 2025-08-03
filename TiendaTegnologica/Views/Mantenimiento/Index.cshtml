@@ -1,0 +1,53 @@
+﻿@model IEnumerable<TiendaTegnologica.Models.Producto>
+
+@{
+    ViewBag.Title = "Lista de Productos";
+}
+
+
+@{
+    // Obtener el ID de la categoría de los productos (asumiendo que todos los productos son de la misma categoría)
+    var categoriaId = Model.FirstOrDefault()?.idCategoria;
+}
+
+<!--<div class="banner-container mb-4">
+    @if (categoriaId != null)
+    {
+        <img src="@Url.Content($"~/img/Banner{categoriaId}.jfif")" alt="Banner de Categoría" class="img-fluid rounded w-100" />
+    }
+</div>-->
+
+
+
+<div class="container mt-5">
+    <h2>Lista de @((ViewBag.Nombrecategoria ?? "Productos"))</h2>
+
+    <!-- Paginación -->
+    <div class="d-flex justify-content-start my-3">
+        <nav>
+            <ul class="pagination">
+                @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                {
+                    if (i == ViewBag.PaginaActual)
+                    {
+                        <li class="page-item active mx-1">
+                            <span class="page-link bg-danger border-danger">@i</span>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="page-item mx-1">
+                            <a class="page-link bg-danger text-white border-danger" href="@Url.Action("Index", new { page = i })">@i</a>
+                        </li>
+                    }
+                }
+            </ul>
+        </nav>
+    </div>
+
+
+
+    <div>
+        @Html.Partial("_partialProducto")
+    </div>
+</div>

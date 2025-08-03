@@ -1,0 +1,31 @@
+﻿@model TiendaTegnologica.Models.Producto
+@{
+    ViewBag.Title = "Producto seleccionado";
+}
+
+<h2 class="mt-4 mb-3 text-center">Producto Seleccionado</h2>
+@Html.Partial("_PartialRegistro")
+
+
+<div class="container mt-4">
+    <div class="card shadow-sm mx-auto" style="max-width: 400px;">
+        <!-- Compacto y centrado -->
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.Hidden("codigo", Model.idProducto)
+                <div class="mb-3">
+                    <label for="cantidad" class="form-label"><em>Ingrese la cantidad</em></label>
+                    @Html.TextBox("cantidad", 1, new { @class = "form-control", type = "number", min = 1, max = Model.stock })
+                </div>
+                <div class="d-flex justify-content-between">
+                    <input type="submit" value="Agregar" class="btn btn-success btn-sm" />
+                    @Html.ActionLink("Retornar", "Index", null, new { @class = "btn btn-secondary btn-sm" })
+                </div>
+            }
+            <div class="mt-3 text-danger">
+                @ViewBag.mensaje
+            </div>
+        </div>
+    </div>
+</div>

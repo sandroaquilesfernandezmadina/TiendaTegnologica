@@ -1,0 +1,74 @@
+﻿@model TiendaTegnologica.Models.Producto
+
+@{
+    ViewBag.Title = "Editar Producto";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Editar Producto</h4>
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.idProducto, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.idProducto, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                            @Html.ValidationMessageFor(model => model.idProducto, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.nombre, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.nombre, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.nombre, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.descripcion, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.descripcion, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.descripcion, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.precio, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.precio, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.precio, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(model => model.stock, htmlAttributes: new { @class = "form-label" })
+                            @Html.EditorFor(model => model.stock, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.stock, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.Label("Categoría", htmlAttributes: new { @class = "form-label" })
+                            @Html.DropDownListFor(model => model.idCategoria, ViewBag.categorias as SelectList, new { @class = "form-select" })
+                        </div>
+
+                        <div class="text-center">
+                            <input type="submit" value="Guardar" class="btn btn-success me-2" />
+                            @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-secondary" })
+                        </div>
+                    }
+                </div>
+                @if (!string.IsNullOrEmpty(ViewBag.mensaje as string))
+                {
+                    <div class="card-footer text-center text-success fw-bold">
+                        @ViewBag.mensaje
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

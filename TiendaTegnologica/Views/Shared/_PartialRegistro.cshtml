@@ -1,0 +1,22 @@
+﻿
+@model TiendaTegnologica.Models.Producto
+
+<link rel="stylesheet" href="~/Content/StyleTienda.css" />
+
+<div class="container mt-3">
+    <div class="card shadow-sm mx-auto" style="max-width: 400px;">
+        <div class="card-header bg-primary text-white text-center">
+            <h5 class="mb-0">Detalles del Producto</h5>
+        </div>
+        <div class="card-body p-3">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item py-2"><strong>Código:</strong> @Model.idProducto</li>
+                <li class="list-group-item py-2"><strong>Nombre:</strong> @Model.nombre</li>
+                <li class="list-group-item py-2"><strong>Descripción:</strong> @Model.descripcion</li>
+                <li class="list-group-item py-2"><strong>Precio:</strong> $@Model.precio</li>
+                <li class="list-group-item py-2"><strong>Stock:</strong> @Model.stock</li>
+                <li class="list-group-item py-2"><strong>Categoría:</strong> @Model.nombreCategoria</li>
+            </ul>
+        </div>
+    </div>
+</div> 

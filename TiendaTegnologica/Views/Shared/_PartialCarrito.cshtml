@@ -1,0 +1,41 @@
+﻿@model IEnumerable<TiendaTegnologica.Models.Registro>
+
+<div class="container mt-3">
+    <div class="table-responsive">
+        <table class="table table-sm table-bordered table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.idProducto)</th>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.nombre)</th>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.descripcion)</th>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.precio)</th>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.nombreCategoria)</th>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.cantidad)</th>
+                    <th>@Html.DisplayNameFor(modelItem => modelItem.monto)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.idProducto)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nombre)</td>
+                        <td>@Html.DisplayFor(modelItem => item.descripcion)</td>
+                        <td>$@Html.DisplayFor(modelItem => item.precio)</td>
+                        <td>@Html.DisplayFor(modelItem => item.nombreCategoria)</td>
+                        <td>@Html.DisplayFor(modelItem => item.cantidad)</td>
+                        <td>$@Html.DisplayFor(modelItem => item.monto)</td>
+                        <td>
+                            @Html.ActionLink("Eliminar", "EliminarString", new { id = item.idProducto }, new { @class = "btn btn-sm btn-danger" })
+                        </td>
+                    </tr>
+                }
+                <tr class="table-secondary">
+                    <td colspan="6" class="text-end"><strong>Monto Total:</strong></td>
+                    <td colspan="2">$@Model.Sum(x => x.monto)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

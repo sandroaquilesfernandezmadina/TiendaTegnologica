@@ -1,0 +1,43 @@
+﻿@model TiendaTegnologica.Models.Producto
+
+@{
+    ViewBag.Title = "Detalles del Producto";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white text-center">
+                    <h4>Detalles del Producto</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>ID:</strong> @Model.idProducto
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Nombre:</strong> @Model.nombre
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Descripción:</strong> @Model.descripcion
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Precio:</strong> @Model.precio.ToString("C")
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Stock:</strong> @Model.stock
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Categoría:</strong> @Model.nombreCategoria
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer text-center">
+                    @Html.ActionLink("Editar", "Edit", new { id = Model.idProducto }, new { @class = "btn btn-warning me-2" })
+                    @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

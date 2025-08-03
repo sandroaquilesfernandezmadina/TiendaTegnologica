@@ -1,0 +1,14 @@
+﻿@model IEnumerable<TiendaTegnologica.Models.Registro>
+@{
+    ViewBag.Title = "Carrito";
+}
+
+<h2>Carrito de Compras</h2>
+<p>
+    @Html.ActionLink("Seguir Comprando", "Index", null, new { @class = "btn btn-success" })
+    @Html.ActionLink("Registrar Pedido", "Pedido", null, new { @class = "btn btn-success" })
+</p>
+
+<div>
+    @Html.Partial("_PartialCarrito" , Model)
+</div>
